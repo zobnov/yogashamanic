@@ -110,6 +110,8 @@ const pricing = [
   },
 ];
 
+const visiblePricing = pricing.filter((plan) => plan.id === "full-circle");
+
 const audience = [
   "Для тих, хто втомився від занадто великої кількості духовних вчителів і голосів з усіх сторін і сторінок і хоче відокремити найважливіше для себе, налаштувати внутрішній компас.",
   "Для тих, хто досліджує час, відчуває, що він може текти по-різному.",
@@ -140,7 +142,7 @@ const faqs = [
   },
   {
     question: "Які є варіанти участі?",
-    answer: "Літній сектор на 3 місяці, Літо + Осінь на 6 місяців або Повне Коло Року.",
+    answer: "Повне Коло Року на 12 місяців.",
   },
 ];
 
@@ -319,43 +321,41 @@ export default function Home() {
 
       <section id="prices" className="bg-[#3d3f34] px-5 py-16 text-white sm:px-8 sm:py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#dfb8a7]">Варіанти участі</p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
-              Оберіть свій темп входу в річну подорож
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {pricing.map((plan) => (
-              <article
-                className={`rounded-[8px] border p-6 ${
-                  plan.featured
-                    ? "border-[#dfb8a7] bg-[#fbf8f0] text-[#2f3128]"
-                    : "border-white/16 bg-white/8 text-white"
-                }`}
-                key={plan.label}
-              >
-                <h3 className="text-lg font-semibold">{plan.label}</h3>
-                <p className={`mt-2 text-sm font-medium ${plan.featured ? "text-[#5e7456]" : "text-white/72"}`}>
-                  {plan.period}
+          {visiblePricing.map((plan) => (
+            <div
+              className="grid gap-10 border-y border-white/20 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.42fr)] lg:items-end lg:gap-16"
+              key={plan.label}
+            >
+              <div className="max-w-3xl">
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#dfb8a7]">
+                  Річна участь
                 </p>
-                <p className="mt-5 text-5xl font-semibold">{plan.price}</p>
+                <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">
+                  {plan.label}
+                </h2>
+                <p className="mt-6 max-w-2xl text-base font-bold leading-7 text-[#eadfcb]">
+                  Ми почали 30 червня 2026 року, але можна долучитись просто
+                  зараз
+                </p>
+              </div>
+
+              <div className="lg:text-right">
+                <p className="text-sm font-medium text-white/72">{plan.period}</p>
+                <p className="mt-2 text-6xl font-semibold leading-none sm:text-7xl">
+                  {plan.price}
+                </p>
                 <form action="/api/checkout" method="post">
                   <input name="plan" type="hidden" value={plan.id} />
                   <button
-                    className={`focus-ring mt-7 inline-flex h-11 w-full items-center justify-center rounded-[8px] text-sm font-bold transition ${
-                      plan.featured
-                        ? "bg-[#5e7456] text-white hover:bg-[#4f6549]"
-                        : "bg-white text-[#2f3128] hover:bg-[#eadfcb]"
-                    }`}
+                    className="focus-ring mt-7 inline-flex h-12 w-full items-center justify-center rounded-[8px] bg-[#eadfcb] px-8 text-sm font-bold text-[#312d22] transition hover:bg-white sm:w-auto"
                     type="submit"
                   >
-                    Обрати
+                    Приєднатися до кола
                   </button>
                 </form>
-              </article>
-            ))}
-          </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
